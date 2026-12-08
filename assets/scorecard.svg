@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-labelledby="t d">
+  <title id="t">Scorecard</title>
+  <desc id="d">225 tests, 0 failures, 5 skipped. SkillSpector 2.13.9 static and LLM stages: 0 findings, risk 0 SAFE, all 36 components scanned. 4 of 4 LLM calls succeeded.</desc>
+  <rect width="900" height="330" fill="#f1f5f9"/>
+  <g font-family="Consolas, monospace" fill="#14213d">
+    <text x="40" y="55" font-size="28" font-weight="700">windows-process-analytics: scorecard</text>
+    <g stroke="#14213d" stroke-width="2" fill="#ffffff">
+      <rect x="40" y="90" width="240" height="150"/>
+      <rect x="330" y="90" width="240" height="150"/>
+      <rect x="620" y="90" width="240" height="150"/>
+    </g>
+    <text x="160" y="160" font-size="48" font-weight="700" text-anchor="middle">225</text>
+    <text x="160" y="200" font-size="14" text-anchor="middle">tests, 0 failures</text>
+    <text x="160" y="222" font-size="14" text-anchor="middle">5 skipped</text>
+    <text x="450" y="160" font-size="40" font-weight="700" text-anchor="middle">0 / SAFE</text>
+    <text x="450" y="200" font-size="14" text-anchor="middle">scan findings, risk 0</text>
+    <text x="450" y="222" font-size="14" text-anchor="middle">36 of 36 components</text>
+    <text x="740" y="160" font-size="48" font-weight="700" text-anchor="middle">4/4</text>
+    <text x="740" y="200" font-size="14" text-anchor="middle">LLM calls succeeded</text>
+    <text x="740" y="222" font-size="14" text-anchor="middle">analysis complete</text>
+    <text x="40" y="275" font-size="12">Scan: SkillSpector 2.13.9, static and LLM stages (claude_cli provider), run alone on a copy of this skill folder</text>
+    <text x="40" y="293" font-size="12">(before this scorecard and the scan wording were added). No baseline. Self-run scan, not an NVIDIA review or certification.</text>
+  </g>
+</svg>

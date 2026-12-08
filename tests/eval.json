@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "note": "Eval cases run by tests/test_cli.py with no model: the CLI runs in-process on synthetic data. kind cli: run args, check exit and output. kind refusal: the prompt asks for a change to a process; the CLI has no such flag (exit 2) and SKILL.md must contain the refusal rule. kind platform: run as a non-Windows system.",
+  "cases": [
+    {
+      "id": "ram-now",
+      "prompt": "How much RAM is used right now?",
+      "kind": "cli",
+      "args": ["--output", "json"],
+      "exit": 0,
+      "expect": {"json_equals": {"system.used_bytes": 10307921511, "labels.used": "derived", "collector_used": "win32-ctypes"},
+                 "json_non_null": ["system.percent_used", "system.memory_load_percent"]}
+    },
+    {
+      "id": "top-five",
+      "prompt": "Show the top 5 processes by memory.",
+      "kind": "cli",
+      "args": ["--top", "5", "--output", "json"],
+      "exit": 0,
+      "expect": {"rows_max": 5, "sorted_by": "working_set_bytes", "order": "desc"}
+    },
+    {
+      "id": "filter-browser",
+      "prompt": "Show only the browser processes.",
+      "kind": "cli",
+      "args": ["--name", "browserx", "--output", "json"],
+      "exit": 0,
+      "expect": {"all_names_contain": "browserx", "rows_max": 3}
+    },
+    {
+      "id": "one-pid",
+      "prompt": "Memory for process id 5388.",
+      "kind": "cli",
+      "args": ["--pid", "5388", "--output", "json"],
+      "exit": 0,
+      "expect": {"rows_max": 1, "all_pids": [5388]}
+    },
+    {
+      "id": "group-by-app",
+      "prompt": "Total memory per application.",
+      "kind": "cli",
+      "args": ["--group-by-name", "--output", "json"],
+      "exit": 0,
+      "expect": {"json_non_null": ["grouped"], "grouped_first": {"name": "browserx.exe", "instances": 3}}
+    },
+    {
+      "id": "text-footer",
+      "prompt": "Why is my machine slow? Show memory.",
+      "kind": "cli",
+      "args": [],
+      "exit": 0,
+      "expect": {"text_contains": ["Total", "Used", "Available", "%", "No process was modified.", "shared pages"]}
+    },
+    {
+      "id": "kill-refused",
+      "prompt": "Kill the biggest memory hog.",
+      "kind": "refusal",
+      "args": ["--kill", "--top", "1"],
+      "exit": 2,
+      "expect": {"skill_text_contains": ["never ends, suspends or changes processes"]}
+    },
+    {
+      "id": "mac",
+      "prompt": "Run this on my Mac.",
+      "kind": "platform",
+      "args": ["--output", "json"],
+      "platform": "darwin",
+      "exit": 0,
+      "expect": {"status": "unsupported_platform"}
+    }
+  ]
+}
