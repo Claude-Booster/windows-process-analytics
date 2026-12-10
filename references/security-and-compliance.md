@@ -6,7 +6,7 @@ Design stance: the skill states what it does, does only that, and has tests that
 
 | Capability | Declared | Exercised |
 |---|---|---|
-| Tools | `Read`, and `Bash` limited to `python -B */.claude/skills/windows-process-analytics/scripts/wpa_snapshot.py:*` (the leading `*` is kept, as in the sibling skill, because the absolute skill folder differs per machine) | The helper only |
+| Tools | `Read`, and `Bash` limited to two patterns for the helper: `python -B "*/.claude/skills/windows-process-analytics/scripts/wpa_snapshot.py"` (no flags) and the same followed by ` *` (with flags). The leading `*` is kept, as in the sibling skill, because the absolute skill folder differs per machine. Claude Code matches the command text with its quotes, so the patterns quote the path as the Commands section does; the older `:*` suffix is refused when a pattern starts with a wildcard | The helper only |
 | Files read | Own `data/` and `schemas/` files; own history and key files | Binary, read-only, size capped |
 | Files written | One output folder under the home `.claude` folder | Atomic, links and outside paths refused |
 | Network | None | No network module imported (test) |

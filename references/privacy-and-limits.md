@@ -56,7 +56,7 @@ The helper prints `windows-process-analytics works on Windows only (detected: <s
 | Sort and filter widgets | Flags `--sort`, `--order`, `--top`, `--name`, `--pid`; Claude re-runs the helper | The page has no script |
 | `config.json` with `analytics_dir` and auto-refresh settings | Flags plus a shipped, validated `data/limits.json`; fixed output folder | No user-controlled paths, no config parsing risk |
 | Output folder under local application data | Home `.claude/windows-process-analytics` | Same family of folders as the other skills; no environment read |
-| `Write` tool in `allowed-tools` | `Read` and one scoped `Bash` pattern | The helper writes its own folder |
+| `Write` tool in `allowed-tools` | `Read` and two scoped `Bash` patterns for the one helper (without and with flags) | The helper writes its own folder |
 | Apache-2.0 license | MIT | Matches the other skills in the set |
 | `dwMemoryLoad` as an authoritative cross-check | Shown as reported, approximate | It is not independent of the other fields |
 | Leak-watch as "growth since the prior snapshot" | Instance-level rules with thresholds and churn handling | Fewer false alarms |
