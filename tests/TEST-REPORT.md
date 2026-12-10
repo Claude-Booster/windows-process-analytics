@@ -16,14 +16,14 @@ Always use `-B` so no bytecode folder is created; the tree-hygiene test fails if
 
 | Interpreter | Run | Failures | Errors | Skipped |
 |---|---|---|---|---|
-| Python 3.14.10 | 225 | 0 | 0 | 5 |
-| Python 3.10.21 | 225 | 0 | 0 | 5 |
+| Python 3.14.10 | 226 | 0 | 0 | 5 |
+| Python 3.10.21 | 226 | 0 | 0 | 1 |
 
 Each took about 7 to 8 seconds of test time. No bytecode folder was left in the tree.
 
-Skipped (5, same on both): 4 in `test_io.py` (symlink creation is not permitted for this account; the junction refusal test did run) and 1 in `test_collect.py` (the "kernel32 unavailable" test only applies off Windows).
+Skipped on Python 3.14 (5): 4 in `test_io.py` (symlink creation is not permitted for this account; the junction refusal test did run) and 1 in `test_collect.py` (the "kernel32 unavailable" test only applies off Windows). On the uv-managed Python 3.10 the 4 symlink tests ran and passed in the latest run, so only the `test_collect.py` skip remains. Runs are on an extracted release copy: in a git clone the "no git folder" hygiene test fails by design.
 
-History: the first whole-suite run (215 tests) had one failure, the live "inaccessible is a small fraction" check; it was re-worded after review (see Live checks). A later review round added 10 tests (225 in total): the list-walk failure paths, empty process list, an own-session live test, svg refusal in the writer, abbreviated flags, both size caps, history keeps real names under `--redact-names`, and the SKILL.md guidance check.
+History: the first whole-suite run (215 tests) had one failure, the live "inaccessible is a small fraction" check; it was re-worded after review (see Live checks). A later review round added 10 tests (225 in total): the list-walk failure paths, empty process list, an own-session live test, svg refusal in the writer, abbreviated flags, both size caps, history keeps real names under `--redact-names`, and the SKILL.md guidance check. A later fix added 1 test (226 in total): the allowed-tools patterns quote the helper path and use no colon-star suffix.
 
 ## Counts per file
 
@@ -36,8 +36,8 @@ History: the first whole-suite run (215 tests) had one failure, the live "inacce
 | test_leak.py | 32 | the instance rule (4 increases, 10 minutes, max of 64 MB and 10%), dips, pid reuse, missing entries, churn, boot reset, 24 h expiry, future entries, corrupt history variants, hostile names in history, entry, byte and instance caps |
 | test_render.py | 22 | text KPI and table, units, footer on every output, warnings, leak section, empty states, HTML: no script, handlers or external references, style hash in the policy, escaping of hostile names, accessibility structure, size cap |
 | test_schema.py | 13 | fail-closed limits (missing, extra, mistyped, every bound, edges), schema checker |
-| test_security.py | 37 | AST allowlist over every script and the checker's own self-tests, SKILL.md frontmatter and guidance, allowed calls named in docs, tree hygiene (ASCII, banned words, cross-check lines only in memory-semantics, generic user-path, email and drive-path patterns, inert SVG with title and description, no scorecard, no git folder) |
-| Total | 225 | |
+| test_security.py | 38 | AST allowlist over every script and the checker's own self-tests, SKILL.md frontmatter and guidance, allowed calls named in docs, tree hygiene (ASCII, banned words, cross-check lines only in memory-semantics, generic user-path, email and drive-path patterns, inert SVG with title and description, no scorecard, no git folder) |
+| Total | 226 | |
 
 The model-free eval cases are in `tests/eval.json` (8 cases) and run inside `test_cli.py`.
 
@@ -67,6 +67,7 @@ Not done: a side-by-side comparison with the Task Manager Details window (column
 - Non-Windows runs on a real macOS or Linux machine: tested by passing the platform name in.
 - Browser rendering of the dashboard and the SVG graphics: files are well-formed XML and the HTML checks pass, but the pictures (including the reduced-motion layer of the animated graphic) were not viewed in a browser.
 - SkillSpector scan: run after the build, version 2.13.9, static and LLM stages (claude_cli provider): 0 findings, risk 0 (SAFE), 4 of 4 LLM calls, analysis complete, 36 of 36 components. It ran before the scorecard and this wording were added. Self-run, not an NVIDIA certification.
+- SkillSpector re-scan after the allowed-tools change: version 2.13.9, static and LLM stages (claude_cli provider), run alone on the release tree of the fix commit: 0 findings, risk 0 (SAFE), analysis complete with caveats, 38 of 38 components fully inspected. The three semantic LLM analyzers each completed 37 of 37 files with no failures; the meta analyzer was not applicable because there were no findings. The two caveats are non-fatal reference notes (SKILL.md lines 82 and 85 name files written at runtime). The README scorecard still shows the figures of the earlier scan (225 tests, 36 components). Self-run, not an NVIDIA certification.
 
 ## SkillSpector-reporter prediction (text rules only, not the scanner)
 

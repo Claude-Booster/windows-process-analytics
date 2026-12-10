@@ -2,7 +2,7 @@
 name: windows-process-analytics
 description: Shows Windows RAM use as a snapshot - total, used and available physical memory, plus a ranked per-process table of working set and private bytes, with optional grouping by process name and a leak-watch that compares runs. Use when a developer asks about Windows memory pressure, which processes use the most memory, why a machine is slow, or whether a process keeps growing. Windows only. A bundled stdlib ctypes helper makes read-only queries, writes only its own folder under the home Claude folder, makes no network calls, never ends or changes processes and never asks for elevation.
 license: MIT
-allowed-tools: Read, Bash(python -B */.claude/skills/windows-process-analytics/scripts/wpa_snapshot.py:*)
+allowed-tools: Read, Bash(python -B "*/.claude/skills/windows-process-analytics/scripts/wpa_snapshot.py"), Bash(python -B "*/.claude/skills/windows-process-analytics/scripts/wpa_snapshot.py" *)
 compatibility: Windows 10 or 11 with 64-bit Python 3.10 or newer (standard library only). Other systems get a short "Windows only" status. Works offline.
 metadata:
   owner: "ACME"
