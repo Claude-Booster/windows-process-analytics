@@ -67,6 +67,7 @@ Not done: a side-by-side comparison with the Task Manager Details window (column
 - Non-Windows runs on a real macOS or Linux machine: tested by passing the platform name in.
 - Browser rendering of the dashboard and the SVG graphics: files are well-formed XML and the HTML checks pass, but the pictures (including the reduced-motion layer of the animated graphic) were not viewed in a browser.
 - SkillSpector scan: run after the build, version 2.13.9, static and LLM stages (claude_cli provider): 0 findings, risk 0 (SAFE), 4 of 4 LLM calls, analysis complete, 36 of 36 components. It ran before the scorecard and this wording were added. Self-run, not an NVIDIA certification.
+- SkillSpector re-scan after the allowed-tools change: version 2.13.9, static and LLM stages (claude_cli provider), run alone on the release tree of the fix commit: 0 findings, risk 0 (SAFE), analysis complete with caveats, 38 of 38 components fully inspected. The three semantic LLM analyzers each completed 37 of 37 files with no failures; the meta analyzer was not applicable because there were no findings. The two caveats are non-fatal reference notes (SKILL.md lines 82 and 85 name files written at runtime). The README scorecard still shows the figures of the earlier scan (225 tests, 36 components). Self-run, not an NVIDIA certification.
 
 ## SkillSpector-reporter prediction (text rules only, not the scanner)
 
