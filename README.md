@@ -137,7 +137,7 @@ One collector instead of three; no editor extension, refresh button, auto-refres
 - A text-rule prediction of scanner findings (not the scanner) is described in `tests/TEST-REPORT.md`.
 - SkillSpector: version 2.13.9, static and LLM stages (claude_cli provider), run alone on a copy of the skill folder. Result: 0 findings, risk 0 (SAFE), 4 of 4 LLM calls succeeded, analysis complete (36 of 36 components). Two non-fatal notes: SKILL.md lines 82 and 85 name files the skill writes at runtime, which the scanner cannot resolve to bundled files. The scan ran before this scorecard and wording were added, so the scanned tree differs from the released one only in documentation text and the scorecard image. No baseline. Self-run scan, not an NVIDIA review or certification.
 
-![Scorecard: 225 tests, SkillSpector 0 findings and SAFE, 4 of 4 LLM calls](assets/scorecard.svg)
+![Scorecard: 226 tests, SkillSpector 0 findings and SAFE, 3 of 3 LLM analyzers](assets/scorecard.svg)
 
 ## Layout
 
